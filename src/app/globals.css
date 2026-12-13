@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --accent: #4f46e5;
+  --accent-soft: #eef2ff;
+  --accent-ink: #3730a3;
+}
+
+/* Theme palettes applied to the A4 resume root and preview accents */
+[data-theme='indigo'] {
+  --accent: #4f46e5;
+  --accent-soft: #eef2ff;
+  --accent-ink: #3730a3;
+}
+
+[data-theme='teal'] {
+  --accent: #0d9488;
+  --accent-soft: #f0fdfa;
+  --accent-ink: #115e59;
+}
+
+[data-theme='rose'] {
+  --accent: #e11d48;
+  --accent-soft: #fff1f2;
+  --accent-ink: #9f1239;
+}
+
+[data-theme='slate'] {
+  --accent: #334155;
+  --accent-soft: #f1f5f9;
+  --accent-ink: #1e293b;
+}
+
+[data-theme='amber'] {
+  --accent: #b45309;
+  --accent-soft: #fffbeb;
+  --accent-ink: #78350f;
+}
+
+[data-theme='emerald'] {
+  --accent: #059669;
+  --accent-soft: #ecfdf5;
+  --accent-ink: #065f46;
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    background-color: #f8fafc;
+    color: #0f172a;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* A4 paper sizing */
+.a4-page {
+  width: 210mm;
+  min-height: 297mm;
+  height: 297mm;
+  padding: 16mm 14mm;
+  box-sizing: border-box;
+  background-color: #ffffff;
+  color: #111827;
+  overflow: hidden;
+}
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    width: 210mm;
+    height: 297mm;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  #resume-print-root,
+  #resume-print-root * {
+    visibility: visible;
+  }
+
+  #resume-print-root {
+    position: absolute;
+    inset: 0;
+    width: 210mm;
+    min-height: 297mm;
+    height: auto;
+    box-shadow: none !important;
+    transform: none !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
